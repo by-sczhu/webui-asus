@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "TX-AX6000 ROG 风格主题",
+  "version": "2.3.0",
+  "description": "为华硕 TX-AX6000 管理页面提供 GT-BE98 红黑版与 ROG 魔盒透视版，可随时恢复原厂样式。",
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "optional_host_permissions": [
+    "https://10.0.0.252/*"
+  ],
+  "host_permissions": [],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "TX-AX6000 ROG 主题",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "rog-16.png",
+      "24": "rog-24.png",
+      "32": "rog-32.png",
+      "48": "rog-48.png",
+      "64": "rog-64.png",
+      "128": "rog-128.png"
+    }
+  },
+  "icons": {
+    "16": "rog-16.png",
+    "24": "rog-24.png",
+    "32": "rog-32.png",
+    "48": "rog-48.png",
+    "64": "rog-64.png",
+    "128": "rog-128.png"
+  }
+}

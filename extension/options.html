@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TX-AX6000 主题设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1><img src="rog-64.png" alt="ROG" width="44" height="44"> TX-AX6000 主题设置</h1>
+    <p class="notice">主题仅在当前浏览器生效，不会修改路由器设置或固件。</p>
+    <label for="origin">路由器管理地址（已固定）</label>
+    <input id="origin" type="url" readonly>
+    <p class="help">首次启用时，请在浏览器弹窗中允许访问该站点。</p>
+    <div class="themes">
+      <button id="box" disabled>ROG 魔盒透视版 · GS7</button>
+      <button id="grant" disabled>GT-BE98 红黑版</button>
+    </div>
+    <div class="actions">
+      <button id="stock" class="secondary" disabled>恢复原厂主题</button>
+      <button id="revoke" disabled>撤销授权</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

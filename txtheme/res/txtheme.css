@@ -1,0 +1,45 @@
+/* Original theme overlay for the TX ROG Theme plugin page only.
+   It deliberately does not target or replace firmware-wide stylesheets. */
+
+#tx-theme-panel {
+    box-sizing: border-box;
+}
+
+#tx-theme-panel[data-theme="rog"] {
+    border: 1px solid #91071f;
+    background: linear-gradient(135deg, #17191d 0%, #26292f 55%, #111318 100%);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+}
+
+#tx-theme-panel[data-theme="rog"] .tx-theme-heading {
+    color: #f4f6f8;
+    border-bottom: 1px solid #91071f;
+}
+
+#tx-theme-panel[data-theme="rog"] .tx-theme-accent {
+    color: #ff5a78;
+}
+
+#tx-theme-panel[data-theme="rog"] .tx-theme-choice {
+    border: 1px solid #4a4f57;
+    background: #202329;
+    color: #dfe3e7;
+}
+
+#tx-theme-panel[data-theme="rog"] .tx-theme-choice.active {
+    border-color: #cf0a2c;
+    box-shadow: 0 0 0 1px #cf0a2c inset;
+    background: linear-gradient(180deg, #cf0a2c 0%, #700618 100%);
+    color: #ffffff;
+}
+
+#tx-theme-panel .tx-theme-choice {
+    min-height: 64px;
+    margin: 6px 6px 6px 0;
+    cursor: pointer;
+}
+
+#tx-theme-panel .tx-theme-note {
+    margin-top: 12px;
+    line-height: 1.6;
+}
