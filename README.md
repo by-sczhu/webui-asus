@@ -4,10 +4,17 @@
 
 | 下载 | 适用环境 | 生效范围 |
 | --- | --- | --- |
-| [浏览器扩展 v2.3.0](https://github.com/by-sczhu/webui-asus/raw/refs/heads/main/dist/tx-rog-theme-extension.zip) | Chrome、Edge | 当前浏览器内指定管理站点的页面及同源子页面 |
-| [软件中心插件 v1.0.0](https://github.com/by-sczhu/webui-asus/raw/refs/heads/main/dist/txtheme-mtk.tar.gz) | MTK 平台，带 Koolshare 兼容软件中心的固件 | 仅插件自己的设置页 |
+| [浏览器扩展 v2.3.1](https://github.com/by-sczhu/webui-asus/raw/refs/heads/main/dist/tx-rog-theme-extension.zip) | Chrome、Edge | 当前浏览器内指定管理站点的页面及同源子页面 |
+| [软件中心插件 v1.0.1](https://github.com/by-sczhu/webui-asus/raw/refs/heads/main/dist/txtheme-mtk.tar.gz) | MTK 平台，带 Koolshare 兼容软件中心的固件 | 仅插件自己的设置页 |
 
 [安装包 SHA-256 校验值](dist/SHA256SUMS) · [双主题逐页离线检查报告](dist/theme-audit.md) · [构建与测试](#构建与测试)
+
+## 本次更新
+
+- 扩展 v2.3.1 会等主页面和已打开的同源子页面完成样式切换。若提示设置已保存但页面刷新失败，可再次点击同一主题重试。
+- 插件 v1.0.1 修复了禁用状态显示和请求参数，只有软件中心返回匹配的请求编号才显示保存成功。安装脚本遇到文件复制失败会停止，构建时统一使用 LF 换行。
+
+[安装包离线验收日志](dist/acceptance.log)记录了模拟安装、卸载、接口响应及 Chromium 页面切换结果。尚未在路由器上验证。
 
 ## 外观预览
 
@@ -62,6 +69,8 @@ npm install --no-save --package-lock=false playwright
 npx playwright install chromium
 node tests/theme-render.mjs
 ```
+
+核对两个安装包与源码时，先更新下方的校验值，再运行 `./tests/run-acceptance.ps1`。需在 PATH 中提供 Bash（例如 Git Bash）。脚本在临时目录模拟软件中心，并在隔离的 Chromium 环境中测试扩展。主题切换测试使用预授权副本，默认状态和拒绝授权测试使用原包。
 
 如需重新生成检查报告，将 `TX_WWW` 指向本地解出的固件 www 目录。脚本从它的父目录递归收集模板和样式，请使用专用目录，并保留同级的 `rom/etc/koolshare/`。仓库未附带固件镜像。
 

@@ -7,7 +7,7 @@ theme=$(dbus get txtheme_theme)
 enable=$(dbus get txtheme_enable)
 
 [ -n "${theme}" ] || theme="stock"
-[ -n "${enable}" ] || enable="1"
+[ -n "${enable}" ] || enable="0"
 
 http_response "${request_id}|${theme}|${enable}"
 exit 0

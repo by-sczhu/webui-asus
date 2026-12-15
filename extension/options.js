@@ -30,9 +30,14 @@ async function apply(action) {
       return;
     }
     await chrome.storage.local.set({ origin: routerOrigin, theme });
-    if (!await chrome.runtime.sendMessage({ type: "refreshTheme" })) throw Error("主题刷新失败");
+    const applied = await chrome.runtime.sendMessage({ type: "refreshTheme" });
     if (action === revoke) await chrome.permissions.remove({ origins: [pattern] });
     await refresh();
+    if (!applied && action !== revoke) {
+      action.disabled = false;
+      status.textContent = "设置已保存，部分页面刷新失败。请刷新管理页或再次点击重试。";
+      return;
+    }
     if (action === revoke) status.textContent = revoke.disabled ?
       "已撤销授权。若仍显示旧主题，请刷新路由器后台。" : "未能撤销授权，请检查浏览器的站点权限。";
   } catch (error) {

@@ -1,4 +1,5 @@
 #!/bin/sh
+set -e
 
 DIR=$(cd "$(dirname "$0")" && pwd)
 module=txtheme
@@ -27,11 +28,11 @@ if [ -z "$(dbus get txtheme_enable)" ]; then
     dbus set txtheme_enable="0"
 fi
 
-dbus set txtheme_version="1.0.0"
+dbus set txtheme_version="1.0.1"
 dbus set softcenter_module_txtheme_name="${module}"
 dbus set softcenter_module_txtheme_title="${TITLE}"
 dbus set softcenter_module_txtheme_description="Reversible ROG-inspired Software Center theme"
-dbus set softcenter_module_txtheme_version="1.0.0"
+dbus set softcenter_module_txtheme_version="1.0.1"
 dbus set softcenter_module_txtheme_install="1"
 
 sync

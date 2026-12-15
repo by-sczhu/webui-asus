@@ -78,14 +78,21 @@ function loadTheme() {
         dataType: "json",
         cache: false,
         success: function(data) {
-            var theme = "stock";
-            var enabled = "1";
-            if (data.result && data.result[0]) theme = data.result[0].txtheme_theme || "stock";
-            if (data.result && data.result[1]) enabled = data.result[1].txtheme_enable || "1";
-            applyTheme(theme, enabled);
+            var rows = data && data.result || [];
+            var theme, enabled;
+            for (var i = 0; i < rows.length; i++) {
+                var row = rows[i] || {};
+                if (row.txtheme_theme != null) theme = row.txtheme_theme;
+                if (row.txtheme_enable != null) enabled = String(row.txtheme_enable);
+            }
+            if ((theme === "rog" || theme === "stock") && (enabled === "0" || enabled === "1")) {
+                applyTheme(theme, enabled);
+            } else {
+                document.getElementById("txtheme_status").textContent = "Theme read failed";
+            }
         },
         error: function() {
-            applyTheme("stock", "1");
+            document.getElementById("txtheme_status").textContent = "Theme read failed";
         }
     });
 }
@@ -93,7 +100,12 @@ function loadTheme() {
 function applyTheme(theme, enabled) {
     document.getElementById("tx-theme-stock").className = "tx-theme-choice";
     document.getElementById("tx-theme-rog").className = "tx-theme-choice";
-    if (enabled === "1" && theme === "rog") {
+    document.getElementById("tx-theme-disable").className = "tx-theme-choice";
+    if (enabled === "0") {
+        document.getElementById("tx-theme-panel").setAttribute("data-theme", "stock");
+        document.getElementById("tx-theme-disable").className = "tx-theme-choice active";
+        document.getElementById("txtheme_status").textContent = "Theme disabled";
+    } else if (enabled === "1" && theme === "rog") {
         document.getElementById("tx-theme-panel").setAttribute("data-theme", "rog");
         document.getElementById("tx-theme-rog").className = "tx-theme-choice active";
         document.getElementById("txtheme_status").innerHTML = "ROG-inspired plugin style";
@@ -114,11 +126,15 @@ function setTheme(theme) {
         data: JSON.stringify({
             id: id,
             method: "txtheme_config.sh",
-            params: [String(id), theme],
+            params: [theme],
             fields: {}
         }),
-        success: function() {
-            applyTheme(theme, "1");
+        success: function(data) {
+            if (!data || data.error || (data.result !== id && data.result !== String(id))) {
+                document.getElementById("txtheme_status").textContent = "Theme update failed";
+                return;
+            }
+            applyTheme(theme, theme === "disable" ? "0" : "1");
         },
         error: function() {
             document.getElementById("txtheme_status").innerHTML = "Theme update failed";

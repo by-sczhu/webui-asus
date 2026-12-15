@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "TX-AX6000 ROG 风格主题",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "description": "为华硕 TX-AX6000 管理页面提供 GT-BE98 红黑版与 ROG 魔盒透视版，可随时恢复原厂样式。",
   "permissions": [
     "storage",

@@ -6,15 +6,10 @@ async function updateTab(tab, state, target = { tabId: tab.id }) {
   if (!tab.url || !urlMatchesOrigin(tab.url, routerOrigin)) return;
   const css = { target, files: [THEME_CSS_FILE], origin: "USER" };
   const box = { ...css, files: [BOX_CSS_FILE] };
-  try {
-    await Promise.all([chrome.scripting.removeCSS(box), chrome.scripting.removeCSS(css)]);
-    if (shouldInjectTab(tab.url, state)) {
-      await chrome.scripting.insertCSS(css);
-      if (state.theme === "box") await chrome.scripting.insertCSS(box);
-    }
-  } catch (error) {
-    // A tab may have navigated or closed while the operation was pending.
-    console.warn(error);
+  await Promise.all([chrome.scripting.removeCSS(box), chrome.scripting.removeCSS(css)]);
+  if (shouldInjectTab(tab.url, state)) {
+    await chrome.scripting.insertCSS(css);
+    if (state.theme === "box") await chrome.scripting.insertCSS(box);
   }
 }
 
@@ -39,18 +34,20 @@ async function refreshTabs() {
     .map(async tab => {
       await updateTab(tab, state);
       // Notify frames already loaded before enabling or disabling the theme.
-      await chrome.scripting.executeScript({
-        target: { tabId: tab.id, allFrames: true }, files: ["frame.js"]
-      }).catch(console.warn);
+      const frames = await chrome.scripting.executeScript({
+        target: { tabId: tab.id, allFrames: true }, func: () => location.origin
+      });
+      await Promise.all(frames.filter(frame => frame.frameId !== 0 && frame.result === routerOrigin)
+        .map(frame => updateTab(tab, state, { tabId: tab.id, documentIds: [frame.documentId] })));
     }));
 }
 
 chrome.tabs.onUpdated.addListener(async (id, change, tab) => {
   if (change.status !== "complete" || !tab.url || !urlMatchesOrigin(tab.url, routerOrigin)) return;
-  await updateTab(tab, await getRouterState());
+  await updateTab(tab, await getRouterState()).catch(console.warn);
 });
-chrome.runtime.onStartup.addListener(refreshTabs);
-chrome.runtime.onInstalled.addListener(refreshTabs);
+chrome.runtime.onStartup.addListener(() => refreshTabs().catch(console.warn));
+chrome.runtime.onInstalled.addListener(() => refreshTabs().catch(console.warn));
 chrome.runtime.onMessage.addListener((message, sender, reply) => {
   if (message?.type === "frameReady" && sender.tab && sender.documentId &&
       urlMatchesOrigin(sender.url, routerOrigin) && urlMatchesOrigin(sender.tab.url, routerOrigin)) {

@@ -1,0 +1,33 @@
+PASS SHA256 tx-rog-theme-extension.zip
+PASS SHA256 txtheme-mtk.tar.gz
+PASS LF fixture lifecycle, settings, reinstall, uninstall
+PASS copy failure rejected
+PASS extension 19 sources (normalized EOL)
+PASS install.sh LF
+PASS uninstall.sh LF
+PASS scripts\txtheme_config.sh LF
+PASS scripts\txtheme_status.sh LF
+PASS txtheme 8 sources (normalized EOL)
+Chromium 160.0.8195.19
+PASS ZIP default
+PASS mock denial
+PASS API rejection must not display success: Theme update failed
+PASS disabled state selected: tx-theme-disable
+PASS API confirmation tx-theme-rog,tx-theme-disable,tx-theme-stock
+当前主题为 GT-BE98 红黑版
+PASS switch rog,rog,stock
+PASS reload rog,rog,stock
+PASS panel navigation rog,rog,stock
+当前主题为 ROG 魔盒透视版 · GS7
+PASS switch box,box,stock
+PASS reload box,box,stock
+PASS panel navigation box,box,stock
+当前主题为 GT-BE98 红黑版
+PASS switch rog,rog,stock
+PASS reload rog,rog,stock
+PASS panel navigation rog,rog,stock
+已授权，当前使用原厂主题。
+PASS switch stock,stock,stock
+PASS reload stock,stock,stock
+PASS CSS failure feedback 设置已保存，部分页面刷新失败。请刷新管理页或再次点击重试。 stock,stock,stock
+PASS retry rog,rog,stock
